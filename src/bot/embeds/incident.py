@@ -13,7 +13,8 @@ def create_incident_embed(incident: Incident) -> discord.Embed:
 
     embed = discord.Embed(
         title=f"{warn_emoji} {STYLE.texts.INCIDENT_TITLE}",
-        description=STYLE.texts.INCIDENT_DESCRIPTION.format(member_name=incident.guild_member_name),
+        #description=STYLE.texts.INCIDENT_DESCRIPTION.format(member_name=incident.guild_member_name),
+        description=f"```ansi\n\x1b[0;37mЧлен гільдії \x1b[0;31m{incident.guild_member_name}\x1b[0;37m грав з русаками.\n```",
         color=color,
         url=incident.raider_io_run_url if incident.raider_io_run_url else None
     )

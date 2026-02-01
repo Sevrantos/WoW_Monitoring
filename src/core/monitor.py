@@ -146,7 +146,7 @@ class GuildMonitor:
         return WarnLevel.FIRST
 
     def run_single_check(self) -> Tuple[int, int]:
-        logger.info("🔍 Перевірка...")
+        logger.info("Перевірка...")
 
         if not self._last_roster_update or datetime.utcnow() - self._last_roster_update > timedelta(hours=6):
             self.update_guild_roster()

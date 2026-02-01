@@ -22,12 +22,15 @@ def create_status_embed(status: 'BotStatus', next_check_seconds: int = 0) -> dis
 
     embed = discord.Embed(
         title=f"{STYLE.emoji.GUILD} {STYLE.texts.STATUS_TITLE.format(guild_name=status.guild_name)}",
-        description=STYLE.texts.STATUS_DESCRIPTION,
+        description=f"```py\n{STYLE.texts.STATUS_DESCRIPTION}\n```",
         color=color
     )
 
     if STYLE.images.THUMBNAIL:
         embed.set_thumbnail(url=STYLE.images.THUMBNAIL)
+
+    if STYLE.images.BANNER:
+        embed.set_image(url=STYLE.images.BANNER)
 
     embed.add_field(name=STYLE.texts.FIELD_STATUS, value=f"{status_emoji} {status_text}", inline=True)
     embed.add_field(name=STYLE.texts.FIELD_MEMBERS, value=f"**{status.members_count}**", inline=True)

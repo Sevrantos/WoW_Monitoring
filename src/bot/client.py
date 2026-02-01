@@ -55,7 +55,7 @@ class GuildMonitorBot(commands.Bot):
             logger.error(f"Синхронізація команд: {e}")
 
     async def on_ready(self) -> None:
-        logger.info(f"🤖 Бот онлайн: {self.user}")
+        logger.info(f"Бот онлайн: {self.user}")
         self.notification_channel = self.get_channel(self.config.channel_id)
 
         if self.notification_channel:

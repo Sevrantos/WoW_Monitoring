@@ -14,13 +14,13 @@ def create_check_embed(
 ) -> discord.Embed:
     if cyrillic_found > 0:
         color = STYLE.colors.WARNING_2
-        status = f"⚠️ Знайдено {cyrillic_found} ранів з кирилицею"
+        status = f"Знайдено {cyrillic_found} ранів з руснею"
     else:
         color = STYLE.colors.SUCCESS
-        status = "✅ Кирилицю не знайдено"
+        status = "русню не знайдено"
 
     embed = discord.Embed(
-        title=f"🔍 Перевірка: {member_name}",
+        title=f"Перевірка: {member_name}",
         description=f"Сервер: **{realm}**\nПеревірено ранів: **{runs_count}**\n\n{status}",
         color=color
     )
@@ -32,9 +32,9 @@ def create_check_embed(
                 players = ", ".join(run['cyrillic_players'][:3])
                 if len(run['cyrillic_players']) > 3:
                     players += f" +{len(run['cyrillic_players']) - 3}"
-                runs_text += f"🔴 **{run['dungeon']}** +{run['level']} — {players}\n"
+                runs_text += f"**{run['dungeon']}** +{run['level']} — {players}\n"
             else:
-                runs_text += f"✅ {run['dungeon']} +{run['level']}\n"
+                runs_text += f"{run['dungeon']} +{run['level']}\n"
 
         embed.add_field(name="Останні рани", value=runs_text[:1024] or "Немає даних", inline=False)
 

@@ -47,7 +47,7 @@ async def run_monitoring_loop(monitor: GuildMonitor, bot: GuildMonitorBot, inter
     logger = logging.getLogger("loop")
 
     await bot.wait_until_ready()
-    logger.info("🚀 Цикл моніторингу запущено")
+    logger.info("Цикл моніторингу запущено")
 
     bot.check_interval = interval
     loop = asyncio.get_event_loop()
