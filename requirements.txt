@@ -1,0 +1,24 @@
+# WoW Guild Monitor - Залежності
+# ================================
+
+# Discord бот
+discord.py>=2.3.2
+
+# HTTP клієнт для API запитів
+requests>=2.31.0
+aiohttp>=3.9.0
+
+# PostgreSQL драйвер (async)
+psycopg2-binary>=2.9.9
+asyncpg>=0.29.0
+
+# Завантаження змінних оточення з .env файлу
+python-dotenv>=1.0.0
+
+# Асинхронне планування задач
+apscheduler>=3.10.4
+
+# Для тестування (dev залежності)
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
+# pytest-asyncio>=0.21.0

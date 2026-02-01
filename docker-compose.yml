@@ -1,0 +1,110 @@
+# ===========================================
+# WoW Guild Monitor - Docker Compose
+# ===========================================
+# Запуск: docker-compose up -d
+# Логи: docker-compose logs -f monitor
+
+version: '3.8'
+
+services:
+  # -------------------------------------------
+  # PostgreSQL - База даних
+  # -------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: guild_monitor_db
+    restart: unless-stopped
+    
+    # Змінні оточення для PostgreSQL
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-guild_monitor}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Потрібен пароль бази даних}
+      # Оптимізація для невеликих навантажень
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=uk_UA.UTF-8"
+    
+    # Persistent volume для даних
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Скрипти ініціалізації (опціонально)
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    
+    # Порт доступний тільки в docker мережі за замовчуванням
+    # Розкоментуй для зовнішнього доступу:
+    # ports:
+    #   - "5432:5432"
+    
+    # Healthcheck для перевірки готовності
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-guild_monitor}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    
+    # Мережа
+    networks:
+      - guild_monitor_network
+
+  # -------------------------------------------
+  # Guild Monitor - Головний додаток
+  # -------------------------------------------
+  monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: guild_monitor_app
+    restart: unless-stopped
+    
+    # Залежність від бази даних
+    depends_on:
+      postgres:
+        condition: service_healthy
+    
+    # Змінні оточення
+    environment:
+      # База даних
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-guild_monitor}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Потрібен пароль бази даних}
+      
+      # Discord Bot
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN:?Потрібен токен Discord бота}
+      DISCORD_CHANNEL_ID: ${DISCORD_CHANNEL_ID:?Потрібен ID каналу}
+      DISCORD_OFFICER_ROLE_ID: ${DISCORD_OFFICER_ROLE_ID:?Потрібен ID ролі офіцера}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:-}
+      
+      # Гільдія WoW
+      GUILD_NAME: ${GUILD_NAME:?Потрібна назва гільдії}
+      GUILD_REALM: ${GUILD_REALM:?Потрібен реалм}
+      GUILD_REGION: ${GUILD_REGION:-eu}
+      
+      # Налаштування
+      CHECK_INTERVAL: ${CHECK_INTERVAL:-300}
+      DEBUG: ${DEBUG:-false}
+    
+    # Volumes для логів
+    volumes:
+      - ./logs:/app/logs
+    
+    # Мережа
+    networks:
+      - guild_monitor_network
+# -------------------------------------------
+# Volumes - Persistent storage
+# -------------------------------------------
+volumes:
+  postgres_data:
+    name: guild_monitor_postgres_data
+  pgadmin_data:
+    name: guild_monitor_pgadmin_data
+
+# -------------------------------------------
+# Networks
+# -------------------------------------------
+networks:
+  guild_monitor_network:
+    name: guild_monitor_network
+    driver: bridge
