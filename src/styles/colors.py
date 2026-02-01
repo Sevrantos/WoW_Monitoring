@@ -1,0 +1,8 @@
+class EmbedColors:
+    ONLINE = 0x5865F2
+    OFFLINE = 0xED4245
+    WARNING_1 = 0xFEE75C
+    WARNING_2 = 0xFFA500
+    WARNING_3 = 0xED4245
+    INFO = 0x5865F2
+    SUCCESS = 0x57F287
